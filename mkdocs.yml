@@ -4,12 +4,18 @@ site_url: https://Insoo-Hwang.github.io/Study-Note/
 repo_url: https://github.com/Insoo-Hwang/Study-Note
 repo_name: Insoo-Hwang/Study-Note
 
+# 사이트에는 study-cs의 노트만 넣는다. 이관표는 GitHub에서 본다.
+docs_dir: study-cs
+exclude_docs: |
+  _review/
+
 theme:
   name: material
   language: ko
-  font: false   # 외부(Google) 폰트 대신 시스템 폰트 사용 — 한글 렌더링·로딩 속도에 유리
+  custom_dir: overrides   # 사이트 전용 CSS와 JavaScript
+  font: false   # 글꼴은 note.css에서 정한다 (Apple 기기는 시스템 글꼴, 그 밖은 Pretendard)
   features:
-    - navigation.tabs         # 최상위 항목(목차, 첫 회독, 다음 회독, 기업 사례)을 헤더의 탭으로 표시
+    - navigation.tabs         # 목차와 분야를 헤더의 탭으로 표시
     - navigation.tabs.sticky  # 스크롤해도 탭을 헤더에 고정
     - navigation.instant      # SPA 방식 즉시 로딩
     - navigation.tracking     # 스크롤 시 URL 갱신
@@ -20,58 +26,60 @@ theme:
     - content.code.copy       # 코드 블록 복사 버튼
     - toc.follow              # 목차 자동 스크롤
   palette:
-    # 라이트 모드
-    - media: "(prefers-color-scheme: light)"
-      scheme: default
-      primary: indigo
-      accent: indigo
-      toggle:
-        icon: material/weather-night
-        name: 다크 모드로 전환
-    # 다크 모드
-    - media: "(prefers-color-scheme: dark)"
-      scheme: slate
-      primary: indigo
-      accent: indigo
-      toggle:
-        icon: material/weather-sunny
-        name: 라이트 모드로 전환
+    scheme: default   # 밝은 화면만 쓴다
+    primary: custom   # 색은 note.css에서 정한다
+    accent: custom
 
-# 메뉴 구성. 메뉴의 이름은 각 문서의 첫 제목을 그대로 쓴다.
-# 노트를 추가하면 여기와 docs/index.md에 한 줄씩 추가한다.
 nav:
-  - 목차: index.md
-  - 첫 회독:
-      - notes/01-재고-동시-차감.md
-      - notes/02-인덱스와-전체-탐색.md
-      - notes/03-트랜잭션-프록시.md
-      - notes/04-연관-조회-반복.md
-      - notes/05-커넥션-대기.md
-      - notes/06-결제-재시도와-멱등성.md
-      - notes/07-캐시-무효화.md
-      - notes/08-HashMap-키-변경.md
-  - 다음 회독:
-      - notes/09-요청-전달-경로.md
-      - notes/10-연결-재사용과-지연.md
-      - notes/11-로그인-상태-공유.md
-      - notes/12-공유-상태와-스레드.md
-      - notes/13-volatile과-원자성.md
-      - notes/14-JVM-메모리-회수.md
-      - notes/15-컬렉션-선택.md
-      - notes/16-격리-수준과-스냅샷.md
-      - notes/17-낙관적-락과-비관적-락.md
-      - notes/18-페이지네이션.md
-      - notes/19-의존성-주입과-교체.md
-      - notes/20-처리량과-병목.md
+  - 목차: README.md
+  - 자료구조와 알고리즘:
+      - "시간 복잡도와 공간 복잡도": "01-자료구조와-알고리즘/C01-시간-복잡도와-공간-복잡도.md"
+      - "배열과 연결 리스트, 스택과 큐": "01-자료구조와-알고리즘/C02-배열과-연결-리스트-스택과-큐.md"
+      - "해시 테이블과 충돌 처리": "01-자료구조와-알고리즘/C03-해시-테이블과-충돌-처리.md"
+      - "이진 탐색과 정렬된 자료구조": "01-자료구조와-알고리즘/C04-이진-탐색과-정렬된-자료구조.md"
+      - "힙과 그래프 탐색": "01-자료구조와-알고리즘/C05-힙과-그래프-탐색.md"
+  - 운영체제와 동시성:
+      - "프로세스와 스레드": "02-운영체제와-동시성/C06-프로세스와-스레드.md"
+      - "가상 메모리와 페이징": "02-운영체제와-동시성/C07-가상-메모리와-페이징.md"
+      - "동기화와 교착 상태": "02-운영체제와-동시성/C08-동기화와-교착-상태.md"
+      - "블로킹과 논블로킹 I/O": "02-운영체제와-동시성/C09-블로킹과-논블로킹-IO.md"
+  - 네트워크와 웹:
+      - "IP와 포트, DNS와 라우팅": "03-네트워크와-웹/C10-IP와-포트-DNS와-라우팅.md"
+      - "TCP와 UDP": "03-네트워크와-웹/C11-TCP와-UDP.md"
+      - "HTTP와 HTTPS": "03-네트워크와-웹/C12-HTTP와-HTTPS.md"
+      - "쿠키와 세션, 토큰 기반 인증": "03-네트워크와-웹/C13-쿠키와-세션-토큰-기반-인증.md"
+  - 데이터베이스:
+      - "관계형 모델과 정규화": "04-데이터베이스/C14-관계형-모델과-정규화.md"
+      - "인덱스와 실행 계획": "04-데이터베이스/C15-인덱스와-실행-계획.md"
+      - "조인과 페이지네이션": "04-데이터베이스/C16-조인과-페이지네이션.md"
+      - "트랜잭션 격리 수준과 MVCC": "04-데이터베이스/C17-트랜잭션-격리-수준과-MVCC.md"
+      - "데이터베이스 락과 동시 갱신": "04-데이터베이스/C18-데이터베이스-락과-동시-갱신.md"
+  - Java와 JVM:
+      - "객체의 동일성·동등성과 Java 컬렉션": "05-Java와-JVM/C19-객체의-동일성-동등성과-Java-컬렉션.md"
+      - "JVM 메모리 구조와 GC": "05-Java와-JVM/C20-JVM-메모리-구조와-GC.md"
+      - "Java 메모리 모델과 동기화": "05-Java와-JVM/C21-Java-메모리-모델과-동기화.md"
+      - "객체지향 설계와 인터페이스": "05-Java와-JVM/C22-객체지향-설계와-인터페이스.md"
+  - Spring과 JPA:
+      - "IoC와 DI, 빈의 생명주기": "06-Spring과-JPA/C23-IoC와-DI-빈의-생명주기.md"
+      - "서블릿과 Spring MVC 요청 처리": "06-Spring과-JPA/C24-서블릿과-Spring-MVC-요청-처리.md"
+      - "프록시와 선언적 트랜잭션": "06-Spring과-JPA/C25-프록시와-선언적-트랜잭션.md"
+      - "영속성 컨텍스트와 변경 감지": "06-Spring과-JPA/C26-영속성-컨텍스트와-변경-감지.md"
+      - "연관관계 조회와 N+1": "06-Spring과-JPA/C27-연관관계-조회와-N+1.md"
+  - 대규모 처리와 시스템 설계:
+      - "스레드 풀과 커넥션 풀": "07-대규모-처리와-시스템-설계/C28-스레드-풀과-커넥션-풀.md"
+      - "캐시와 데이터 일관성": "07-대규모-처리와-시스템-설계/C29-캐시와-데이터-일관성.md"
+      - "부하 분산과 확장성": "07-대규모-처리와-시스템-설계/C30-부하-분산과-확장성.md"
+      - "메시지 큐와 비동기 처리": "07-대규모-처리와-시스템-설계/C31-메시지-큐와-비동기-처리.md"
+      - "타임아웃과 재시도, 멱등성": "07-대규모-처리와-시스템-설계/C32-타임아웃과-재시도-멱등성.md"
   - 기업 사례:
-      - cases/A01-기사-배정.md
-      - cases/A02-실제-이동-거리.md
-      - cases/A03-지도-칸-검색.md
-      - cases/A04-대기열-처리-시간.md
-      - cases/A05-같은-조회-합치기.md
-      - cases/A06-분당-요청-제한.md
-      - cases/A07-함께-사는-상품.md
-      - cases/A08-AI-요청-접두부.md
+      - "이분 매칭과 배차 최적화": "08-기업-사례/A01-이분-매칭과-배차-최적화.md"
+      - "가중 그래프와 경로 계산 재사용": "08-기업-사례/A02-가중-그래프와-경로-계산-재사용.md"
+      - "공간 인덱스와 H3": "08-기업-사례/A03-공간-인덱스와-H3.md"
+      - "대량 쓰기와 소비 속도 제어": "08-기업-사례/A04-대량-쓰기와-소비-속도-제어.md"
+      - "일관 해싱과 중복 요청 병합": "08-기업-사례/A05-일관-해싱과-중복-요청-병합.md"
+      - "슬라이딩 윈도우와 요청 제한": "08-기업-사례/A06-슬라이딩-윈도우와-요청-제한.md"
+      - "상품 추천 그래프와 가중 랜덤 워크": "08-기업-사례/A07-상품-추천-그래프와-가중-랜덤-워크.md"
+      - "LLM 추론과 접두부 캐싱": "08-기업-사례/A08-LLM-추론과-접두부-캐싱.md"
 
 markdown_extensions:
   - admonition               # !!! note 콜아웃 박스
@@ -94,9 +102,6 @@ markdown_extensions:
           format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.tabbed:
       alternate_style: true
-  - pymdownx.tasklist:         # 목차의 체크 상자 (- [ ])
-      custom_checkbox: true
-      clickable_checkbox: true
 
 plugins:
   - search   # 한국어는 기본 토크나이저로 색인됩니다
@@ -107,9 +112,15 @@ plugins:
 # `extra_css`는 **하나만** 둔다. YAML은 같은 키가 두 번 나오면 뒤엣것이 앞엣것을
 # 통째로 덮어써서, 블록을 나눠 쓰면 앞 블록의 CSS가 조용히 사라진다.
 extra_css:
-  - stylesheets/typography.css   # 모바일에서 본문 글씨 확대
+  - https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css
+  - stylesheets/note.css         # 노트 디자인
+  - stylesheets/typography.css   # 모바일에서 본문 글씨 확대, 한글 줄바꿈
   - stylesheets/bookmark.css
 
 extra_javascript:
+  - javascripts/diagram.js       # 그림 모양
   - javascripts/bookmark.js
-  - javascripts/checklist.js     # 목차의 체크 표시를 브라우저에 저장
+
+# 노트의 제목·핵심·확인 질문에 모양을 붙이고 목차를 목록 카드로 바꾼다
+hooks:
+  - overrides/hooks.py

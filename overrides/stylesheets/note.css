@@ -1,0 +1,377 @@
+/*
+ * 노트 디자인
+ *
+ * 색은 옅게, 강조색은 하나만 쓴다.
+ * 글꼴은 Apple 기기에서는 시스템 글꼴을, 그 밖에서는 Pretendard를 쓴다.
+ */
+body {
+  --md-text-font-family: -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Malgun Gothic", sans-serif;
+  --md-code-font-family: ui-monospace, SFMono-Regular, Menlo, "D2Coding", Consolas, "Pretendard Variable", monospace;
+}
+
+[data-md-color-scheme="default"] {
+  --sn-title: #191f28;
+  --sn-text: #333d4b;
+  --sn-sub: #6b7684;
+  --sn-line: #e5e8eb;
+  --sn-surface: #f7f8fa;
+  --sn-accent: #2272eb;
+  --sn-tint: #eaf3ff;
+  --sn-mark: #d6e8ff;
+  --sn-code: #eef1f5;
+  --sn-node: #e4eeff;
+  --sn-memo: #ffffff;
+  --sn-rail: #b5cbee;
+}
+
+[data-md-color-scheme] {
+  --md-primary-fg-color: var(--md-default-bg-color);
+  --md-primary-fg-color--light: var(--md-default-bg-color);
+  --md-primary-fg-color--dark: var(--sn-surface);
+  --md-primary-bg-color: var(--sn-title);
+  --md-primary-bg-color--light: var(--sn-sub);
+  --md-accent-fg-color: var(--sn-accent);
+  --md-accent-fg-color--transparent: var(--sn-tint);
+  --md-accent-bg-color: var(--md-default-bg-color);
+  --md-typeset-color: var(--sn-text);
+  --md-typeset-a-color: var(--sn-accent);
+  --md-code-bg-color: var(--sn-surface);
+  --md-code-fg-color: var(--sn-title);
+
+  --md-mermaid-edge-color: var(--sn-sub);
+  --md-mermaid-node-bg-color: var(--sn-node);
+  --md-mermaid-node-fg-color: transparent;
+  --md-mermaid-label-bg-color: var(--sn-surface);
+  --md-mermaid-label-fg-color: var(--sn-title);
+  --md-mermaid-sequence-actor-bg-color: var(--sn-node);
+  --md-mermaid-sequence-actor-border-color: transparent;
+  --md-mermaid-sequence-actor-fg-color: var(--sn-title);
+  --md-mermaid-sequence-actor-line-color: var(--sn-rail);
+  --md-mermaid-sequence-message-fg-color: var(--sn-title);
+  --md-mermaid-sequence-message-line-color: var(--sn-sub);
+  --md-mermaid-sequence-note-bg-color: var(--sn-memo);
+  --md-mermaid-sequence-note-fg-color: var(--sn-text);
+  --md-mermaid-sequence-note-border-color: transparent;
+}
+
+/* ── 틀 ───────────────────────────────────────────────────────────────── */
+
+.md-header,
+.md-header--shadow {
+  box-shadow: none;
+  border-bottom: 1px solid var(--sn-line);
+}
+
+.md-tabs {
+  border-bottom: 1px solid var(--sn-line);
+}
+
+.md-header--shadow + .md-tabs,
+.md-header[data-md-state="shadow"] {
+  box-shadow: none;
+}
+
+.md-tabs__item--active .md-tabs__link {
+  color: var(--sn-accent);
+  font-weight: 600;
+}
+
+.md-search__form {
+  background: var(--sn-surface);
+  border-radius: 10px;
+}
+
+.md-search__form:hover {
+  background: var(--sn-tint);
+}
+
+.md-footer {
+  color: var(--sn-text);
+  background: transparent;
+  border-top: 1px solid var(--sn-line);
+}
+
+.md-footer__link {
+  opacity: 1;
+}
+
+.md-footer__title {
+  color: var(--sn-title);
+  font-weight: 600;
+  background: none;
+}
+
+.md-footer__direction {
+  color: var(--sn-sub);
+  opacity: 1;
+}
+
+.md-footer-meta {
+  display: none;
+}
+
+/* ── 글 ───────────────────────────────────────────────────────────────── */
+
+.md-typeset {
+  letter-spacing: -0.01em;
+  line-height: 1.75;
+}
+
+.md-typeset p,
+.md-typeset li {
+  line-height: 1.8;
+}
+
+.md-typeset p {
+  margin: 0 0 1.15em;
+}
+
+.md-typeset ul,
+.md-typeset ol {
+  margin-top: 0;
+  margin-bottom: 1.4em;
+}
+
+.md-typeset ul li,
+.md-typeset ol li {
+  margin-bottom: 0.45em;
+}
+
+.md-typeset h1 {
+  margin: 0;
+  color: var(--sn-title);
+  font-size: 1.9em;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.35;
+}
+
+.md-typeset h2 {
+  margin: 2.6em 0 0.8em;
+  color: var(--sn-title);
+  font-size: 1.35em;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.45;
+}
+
+.md-typeset strong {
+  color: var(--sn-title);
+  font-weight: 700;
+  background: linear-gradient(transparent 60%, var(--sn-mark) 60%);
+}
+
+.md-typeset a {
+  text-decoration: underline;
+  text-decoration-color: var(--sn-mark);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.md-typeset code {
+  padding: 0.14em 0.34em;
+  border-radius: 6px;
+  background: var(--sn-code);
+  font-size: 0.86em;
+}
+
+.md-typeset pre {
+  margin: 1.5em 0;
+}
+
+.md-typeset pre > code {
+  padding: 1.1em 1.2em;
+  border-radius: 14px;
+  background: var(--sn-surface);
+  font-size: 0.77em;
+  line-height: 1.75;
+}
+
+.md-typeset table:not([class]) {
+  border: 0;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px var(--sn-line);
+  font-size: 0.88em;
+}
+
+.md-typeset table:not([class]) th {
+  color: var(--sn-sub);
+  background: var(--sn-surface);
+  font-weight: 600;
+}
+
+.md-typeset table:not([class]) td {
+  border-top-color: var(--sn-line);
+}
+
+.md-typeset table:not([class]) code {
+  white-space: nowrap;
+}
+
+.md-typeset table:not([class]) td:first-child {
+  color: var(--sn-title);
+  font-weight: 600;
+}
+
+.md-typeset table:not([class]) tbody tr:hover {
+  background: none;
+  box-shadow: none;
+}
+
+/* ── 제목 위아래의 분야와 핵심어 ────────────────────────────────────────── */
+
+.md-typeset .note-field {
+  margin: 0.4em 0 0.5em;
+  color: var(--sn-accent);
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+.md-typeset .note-words {
+  margin: 0.7em 0 1.8em;
+  padding-bottom: 1.6em;
+  color: var(--sn-sub);
+  border-bottom: 1px solid var(--sn-line);
+  font-size: 0.88em;
+}
+
+/* ── 그림 ─────────────────────────────────────────────────────────────── */
+
+.md-typeset .mermaid {
+  margin: 1.6em 0 1.8em;
+  padding: 1.4em 1em;
+  overflow-x: auto;
+  border-radius: 16px;
+  background: var(--sn-surface);
+  text-align: center;
+}
+
+/* ── 실무 질문, 핵심, 확인 질문, 근거 ───────────────────────────────────── */
+
+.md-typeset .note-practice::before {
+  display: table;
+  margin-bottom: 0.7em;
+  padding: 0.25em 0.8em;
+  border-radius: 99px;
+  color: var(--sn-accent);
+  background: var(--sn-tint);
+  content: attr(data-label);
+  font-size: 0.58em;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.md-typeset .note-key,
+.md-typeset .note-check {
+  margin: 1.2em 0;
+  padding: 1.3em 1.4em;
+  border-radius: 16px;
+}
+
+.md-typeset .note-key {
+  margin-top: 3em;
+  background: var(--sn-tint);
+}
+
+.md-typeset .note-check {
+  background: var(--sn-surface);
+}
+
+.md-typeset .note-key p:last-child,
+.md-typeset .note-check p:last-child {
+  margin-bottom: 0;
+}
+
+.md-typeset .note-label {
+  margin-bottom: 0.4em;
+  color: var(--sn-accent);
+  font-size: 0.82em;
+  font-weight: 700;
+}
+
+.md-typeset .note-check__q {
+  margin-bottom: 0.5em;
+  color: var(--sn-title);
+  font-weight: 700;
+}
+
+.md-typeset .note-source {
+  margin: 2em 0 0;
+  color: var(--sn-sub);
+  font-size: 0.82em;
+}
+
+.md-typeset .note-source + .note-source {
+  margin-top: 0.6em;
+}
+
+.md-typeset .note-source span {
+  margin-right: 0.4em;
+  font-weight: 700;
+}
+
+.md-typeset .note-source a {
+  color: inherit;
+}
+
+/* ── 목차 ─────────────────────────────────────────────────────────────── */
+
+[dir] .md-typeset .toc-list:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  list-style: none;
+}
+
+[dir] .md-typeset .toc-list li {
+  margin: 0;
+}
+
+.md-typeset .toc-item {
+  display: block;
+  height: 100%;
+  padding: 0.75rem 0.9rem;
+  border-radius: 14px;
+  background: var(--sn-surface);
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+.md-typeset .toc-item:hover {
+  background: var(--sn-tint);
+}
+
+.toc-item__title,
+.toc-item__words {
+  display: block;
+}
+
+.toc-item__title {
+  color: var(--sn-title);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.toc-item__words {
+  margin-top: 0.2em;
+  color: var(--sn-sub);
+  font-size: 0.85em;
+  line-height: 1.6;
+}
+
+/* ── 휴대폰 ───────────────────────────────────────────────────────────── */
+
+@media screen and (max-width: 44.9375em) {
+  /* 그림은 화면 끝까지 넓혀 글자 크기를 지킨다 */
+  .md-typeset .mermaid {
+    margin-right: -0.8rem;
+    margin-left: -0.8rem;
+    padding: 1.3em 0.8rem;
+    border-radius: 0;
+  }
+
+  [dir] .md-typeset .toc-list:not([hidden]) {
+    grid-template-columns: 1fr;
+  }
+}

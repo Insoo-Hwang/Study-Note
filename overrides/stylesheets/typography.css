@@ -3,31 +3,39 @@
  *
  * 출퇴근길에 폰으로 읽는 것이 주 용도라 좁은 화면에서만 본문을 키운다.
  * Material 기본값은 .md-typeset { font-size: .8rem } — root가 125%라 16px이다.
- * .9rem = 18px. 코드 블록·표·목록은 이 값을 em으로 상속하므로 함께 커진다.
+ * .85rem = 17px. 코드 블록·표·목록은 이 값을 em으로 상속하므로 함께 커진다.
  *
  * 76.25em(=1220px)은 Material이 좌측 내비게이션을 접는 경계와 같다.
  * 즉 "내비가 햄버거로 접히는 화면"에서만 커진다.
  */
 @media screen and (max-width: 76.1875em) {
   .md-typeset {
-    font-size: 0.9rem;
+    font-size: 0.85rem;
   }
 
-  /* 본문이 커진 만큼 줄 간격도 조금 벌려야 답답하지 않다 */
-  .md-typeset p,
-  .md-typeset li {
-    line-height: 1.7;
-  }
-
-  /* 제목이 긴 질문이라 휴대폰에서 두세 줄에 들어가도록 줄인다 */
+  /* 제목이 휴대폰에서 두 줄 안에 들어가도록 줄인다 */
   .md-typeset h1 {
     font-size: 1.6em;
-    line-height: 1.4;
   }
 
-  /* 표는 폭이 좁은 화면에서 가로 스크롤이 생기므로 본문보다 한 단계 작게 둔다 */
+  .md-typeset h2 {
+    font-size: 1.3em;
+  }
+
+  /* 제목 끝의 링크 표시(¶)가 혼자 다음 줄로 내려가 빈칸을 만들지 않게 한다 */
+  .md-typeset .headerlink {
+    position: absolute;
+  }
+
+  /* 표는 좁은 화면에서 옆으로 밀지 않아도 되도록 글자와 칸 여백을 줄인다 */
   .md-typeset table:not([class]) {
     font-size: 0.8rem;
+  }
+
+  .md-typeset table:not([class]) th,
+  .md-typeset table:not([class]) td {
+    min-width: 0;
+    padding: 0.6em 0.7em;
   }
 }
 
