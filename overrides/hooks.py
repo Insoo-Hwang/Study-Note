@@ -4,8 +4,11 @@
 - 기업 사례: 제목 아래의 기울임 글이 핵심어 자리를 대신한다.
 - 목차: 줄 전체를 누를 수 있는 목록으로 바꾼다.
 - 공통: 줄이 바뀔 때 조사가 앞말에서 떨어지지 않게 한다.
+
+Markdown 원문도 사이트에 함께 올린다. my-dashboard의 공부 화면이 이것을 읽는다.
 """
 import re
+import shutil
 from pathlib import Path
 
 WORDS = {}   # 노트 경로 → 목차에 적은 핵심어
@@ -70,3 +73,8 @@ def on_post_page(output, page, config):
     # '-XX:...' 같은 옵션이 '-' 뒤에서 갈라지지 않게 한다
     parts[::2] = [re.sub(r"<code>(?=-)", '<code class="no-break">', p) for p in parts[::2]]
     return output[:start] + "".join(parts) + output[end:]
+
+
+def on_post_build(config):
+    for name in ["README.md", *WORDS]:
+        shutil.copyfile(Path(config["docs_dir"], name), Path(config["site_dir"], name))
