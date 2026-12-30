@@ -19,8 +19,31 @@
     line-height: 1.7;
   }
 
+  /* 제목이 긴 질문이라 휴대폰에서 두세 줄에 들어가도록 줄인다 */
+  .md-typeset h1 {
+    font-size: 1.6em;
+    line-height: 1.4;
+  }
+
   /* 표는 폭이 좁은 화면에서 가로 스크롤이 생기므로 본문보다 한 단계 작게 둔다 */
   .md-typeset table:not([class]) {
     font-size: 0.8rem;
   }
+}
+
+/*
+ * 줄바꿈
+ *
+ * 한글은 기본값으로 두면 단어 중간에서 줄이 바뀐다. 띄어쓰기에서만 바꾸고,
+ * 긴 영어 단어나 주소처럼 한 줄에 들어가지 않을 때만 중간에서 나눈다.
+ * 그림의 글자도 body의 값을 물려받으므로 body에 적는다.
+ */
+body {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.md-typeset a {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
