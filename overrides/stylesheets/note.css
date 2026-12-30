@@ -179,6 +179,10 @@ body {
   margin: 1.5em 0;
 }
 
+.md-typeset code.no-break {
+  white-space: nowrap;
+}
+
 .md-typeset pre > code {
   padding: 1.1em 1.2em;
   border-radius: 14px;
@@ -246,7 +250,7 @@ body {
   text-align: center;
 }
 
-/* ── 실무 질문, 핵심, 확인 질문, 근거 ───────────────────────────────────── */
+/* ── 실무 질문, 핵심, 꼬리 질문, 근거 ───────────────────────────────────── */
 
 .md-typeset .note-practice::before {
   display: table;
@@ -274,6 +278,7 @@ body {
 }
 
 .md-typeset .note-check {
+  margin: 0.8em 0;
   background: var(--sn-surface);
 }
 
