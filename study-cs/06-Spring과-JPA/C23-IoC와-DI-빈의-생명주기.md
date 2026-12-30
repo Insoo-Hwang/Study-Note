@@ -41,6 +41,8 @@ flowchart TD
 
 직접 작성한 클래스는 `@Component`로 등록한다. 커넥션 풀처럼 외부 라이브러리의 클래스이거나 만들 때 설정이 필요하면 `@Bean` 메서드에서 객체를 만들어 반환한다.
 
+`@Controller`, `@Service`, `@Repository`도 `@Component`의 한 종류라서 빈으로 등록되는 방식은 같다. 이름으로 역할을 구분하고, `@Repository`가 붙은 클래스에서는 데이터베이스 예외를 Spring의 예외로 바꿔 준다.
+
 ## 생성자 주입을 쓰는 이유
 
 필요한 객체를 생성자로 받는 방식을 **생성자 주입**이라고 한다. 모두 있어야 객체를 만들 수 있으므로, 연결할 수 없는 관계는 애플리케이션을 시작할 때 바로 드러난다.
@@ -159,4 +161,4 @@ sequenceDiagram
 
 Spring은 컨테이너, 트랜잭션, MVC 같은 기능을 제공하는 프레임워크다. Spring Boot는 그 위에서 설정을 줄여 준다. 자동 구성, 함께 쓸 라이브러리의 버전을 맞춘 스타터, 내장 톰캣이 대표적이다. 내장 톰캣 덕분에 서버를 따로 설치하지 않고 실행 파일 하나로 배포한다.
 
-근거: [Spring · Container Overview](https://docs.spring.io/spring-framework/reference/core/beans/basics.html), [Spring · Bean Scopes](https://docs.spring.io/spring-framework/reference/core/beans/factory-scopes.html), [Spring · @Configuration](https://docs.spring.io/spring-framework/reference/core/beans/java/configuration-annotation.html), [Spring Boot · Auto-configuration](https://docs.spring.io/spring-boot/reference/using/auto-configuration.html), [Spring Boot · 외부 설정](https://docs.spring.io/spring-boot/reference/features/external-config.html), [Spring Boot · Testcontainers](https://docs.spring.io/spring-boot/reference/testing/testcontainers.html), [Spring Boot · Graceful Shutdown](https://docs.spring.io/spring-boot/reference/web/graceful-shutdown.html)
+근거: [Spring · Container Overview](https://docs.spring.io/spring-framework/reference/core/beans/basics.html), [Spring · Bean Scopes](https://docs.spring.io/spring-framework/reference/core/beans/factory-scopes.html), [Spring · Classpath Scanning](https://docs.spring.io/spring-framework/reference/core/beans/classpath-scanning.html), [Spring · @Configuration](https://docs.spring.io/spring-framework/reference/core/beans/java/configuration-annotation.html), [Spring Boot · Auto-configuration](https://docs.spring.io/spring-boot/reference/using/auto-configuration.html), [Spring Boot · 외부 설정](https://docs.spring.io/spring-boot/reference/features/external-config.html), [Spring Boot · Testcontainers](https://docs.spring.io/spring-boot/reference/testing/testcontainers.html), [Spring Boot · Graceful Shutdown](https://docs.spring.io/spring-boot/reference/web/graceful-shutdown.html)

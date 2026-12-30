@@ -132,7 +132,9 @@ DNS로 IP 주소를 찾고, 그 주소의 443번 포트로 TCP 연결을 맺은 
 
 **포트는 65,535개인데 서버는 어떻게 연결 10만 개를 받을까?**
 
-서버는 연결마다 포트를 새로 쓰지 않고 443번 하나로 받는다. 상대의 IP나 포트가 다르면 다른 연결로 구분한다. 실제 한도는 연결마다 필요한 메모리와, 프로세스 하나가 열 수 있는 파일의 수다. Linux는 소켓도 파일로 다루기 때문이다.
+서버는 연결마다 포트를 새로 쓰지 않고 443번 하나로 받는다. 상대의 IP나 포트가 다르면 다른 연결로 구분한다.
+
+실제 한도는 연결마다 필요한 메모리와, 프로세스 하나가 열 수 있는 파일의 수다. Linux는 소켓도 파일로 다루고, 열린 파일마다 번호인 **파일 디스크립터**를 준다. 한도를 넘으면 `Too many open files` 오류가 나고 새 연결을 받지 못한다.
 
 **DNS는 왜 주로 UDP를 쓸까?**
 
@@ -142,4 +144,4 @@ DNS로 IP 주소를 찾고, 그 주소의 443번 포트로 TCP 연결을 맺은 
 
 CDN(Content Delivery Network)은 이미지 같은 파일을 여러 지역의 서버에 복사해 두는 서비스다. 사용자의 위치에 따라 DNS가 다른 IP 주소를 알려 주거나, 여러 지역의 서버가 같은 IP 주소를 쓰고 라우터가 가까운 곳으로 보내게 한다. 뒤의 방법을 애니캐스트라고 한다.
 
-근거: [RFC 791 · Internet Protocol](https://www.rfc-editor.org/rfc/rfc791.txt), [RFC 1034 · Domain Names](https://www.rfc-editor.org/rfc/rfc1034.txt), [RFC 1122 · 인터넷의 계층](https://www.rfc-editor.org/rfc/rfc1122.txt), [RFC 1918 · 사설 주소](https://www.rfc-editor.org/rfc/rfc1918.txt), [RFC 4632 · 최장 일치](https://www.rfc-editor.org/rfc/rfc4632.txt), [Linux 커널 문서 · IP 설정](https://docs.kernel.org/networking/ip-sysctl.html), [MDN · X-Forwarded-For](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Forwarded-For), [Java 21 · InetAddress](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/InetAddress.html)
+근거: [RFC 791 · Internet Protocol](https://www.rfc-editor.org/rfc/rfc791.txt), [RFC 1034 · Domain Names](https://www.rfc-editor.org/rfc/rfc1034.txt), [RFC 1122 · 인터넷의 계층](https://www.rfc-editor.org/rfc/rfc1122.txt), [RFC 1918 · 사설 주소](https://www.rfc-editor.org/rfc/rfc1918.txt), [RFC 4632 · 최장 일치](https://www.rfc-editor.org/rfc/rfc4632.txt), [Linux 커널 문서 · IP 설정](https://docs.kernel.org/networking/ip-sysctl.html), [Linux · accept](https://man7.org/linux/man-pages/man2/accept.2.html), [MDN · X-Forwarded-For](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Forwarded-For), [Java 21 · InetAddress](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/InetAddress.html)
